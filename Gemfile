@@ -50,7 +50,7 @@ group :test do
   gem "webmock"
 end
 
-gem "mocha", "~> 3.0", group: :test
+gem "mocha", "~> 3.1", group: :test
 
 gem "minitest-mock", "~> 5.27", group: :test
 
