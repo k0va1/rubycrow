@@ -24,7 +24,7 @@
   <%= lui.input(name: :homepage_url, form: form, type: :url, label: "Homepage URL") %>
   <%= lui.input(name: :source_code_url, form: form, type: :url, label: "Source Code URL") %>
   <%= lui.input(name: :version_created_at, form: form, type: :datetime_local, label: "Version Published At") %>
-  <%= lui.switch(name: :processed, form: form, label: "Processed", enabled: ruby_gem.processed?) %>
+  <%= lui.select(name: :status, form: form, label: "Status", options_for_select: options_for_select(RubyGem.statuses.keys.map { |s| [s.titleize, s] }, ruby_gem.status), include_blank: false) %>
   <%= lui.input(name: :featured_in_issue, form: form, type: :number, label: "Featured in Issue") %>
 
   <div><%= lui.button(type: :submit) { ruby_gem.persisted? ? "Update Gem" : "Create Gem" } %></div>

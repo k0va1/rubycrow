@@ -71,7 +71,7 @@ module Admin
     end
 
     def blog_params
-      permitted = params.require(:blog).permit(:name, :url, :rss_url, :description, :twitter, :active, :tags_string)
+      permitted = params.require(:blog).permit(:name, :url, :rss_url, :description, :twitter, :active, :tier, :tags_string)
       if permitted[:tags_string]
         permitted[:tags] = permitted.delete(:tags_string).split(",").map(&:strip).compact_blank
       end

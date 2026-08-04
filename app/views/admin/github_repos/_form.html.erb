@@ -25,7 +25,7 @@
   <%= lui.input(name: :owner_avatar_url, form: form, type: :url, label: "Owner Avatar URL") %>
   <%= lui.input(name: :repo_created_at, form: form, type: :datetime_local, label: "Repo Created At") %>
   <%= lui.input(name: :repo_pushed_at, form: form, type: :datetime_local, label: "Repo Pushed At") %>
-  <%= lui.switch(name: :processed, form: form, label: "Processed", enabled: github_repo.processed?) %>
+  <%= lui.select(name: :status, form: form, label: "Status", options_for_select: options_for_select(GithubRepo.statuses.keys.map { |s| [s.titleize, s] }, github_repo.status), include_blank: false) %>
   <%= lui.input(name: :featured_in_issue, form: form, type: :number, label: "Featured in Issue") %>
 
   <div><%= lui.button(type: :submit) { github_repo.persisted? ? "Update Repo" : "Create Repo" } %></div>

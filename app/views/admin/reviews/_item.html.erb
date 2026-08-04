@@ -1,0 +1,30 @@
+<%# locals: (item:, source:, filter:) -%>
+<div id="<%= dom_id(item) %>" class="admin-card flex items-center justify-between gap-4 px-4 py-3" data-review-shortcuts-target="item">
+  <div class="min-w-0 flex-1">
+    <a href="<%= item.newsletter_url %>" target="_blank" rel="noopener" class="admin-heading block truncate text-sm font-medium hover:underline" data-review-link>
+      <%= item.newsletter_title %>
+    </a>
+    <p class="admin-subtext mt-0.5 truncate text-xs"><%= review_item_meta(item) %></p>
+  </div>
+
+  <div class="flex shrink-0 gap-2">
+    <% if filter == "shortlisted" %>
+      <%= button_to "Restore",
+            admin_review_restore_path(source: source, id: item.id, filter: filter),
+            method: :patch,
+            class: "admin-card admin-subtext cursor-pointer px-3 py-1.5 text-xs hover:admin-heading",
+            data: {review_action: "restore"} %>
+    <% else %>
+      <%= button_to "Shortlist",
+            admin_review_shortlist_path(source: source, id: item.id, filter: filter),
+            method: :patch,
+            class: "admin-card admin-heading cursor-pointer px-3 py-1.5 text-xs font-medium",
+            data: {review_action: "shortlist"} %>
+    <% end %>
+    <%= button_to "Skip",
+          admin_review_skip_path(source: source, id: item.id, filter: filter),
+          method: :patch,
+          class: "admin-card admin-subtext cursor-pointer px-3 py-1.5 text-xs",
+          data: {review_action: "skip"} %>
+  </div>
+</div>

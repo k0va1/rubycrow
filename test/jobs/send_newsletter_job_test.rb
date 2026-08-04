@@ -28,6 +28,17 @@ class SendNewsletterJobTest < ActiveSupport::TestCase
     assert_not_nil @issue.sent_at
   end
 
+  test "marks linked sources as featured in the issue" do
+    SendNewsletterJob.perform_now(newsletter_issue_id: @issue.id)
+
+    @issue.newsletter_items.each do |item|
+      next unless item.linkable
+
+      assert item.linkable.reload.featured?
+      assert_equal @issue.issue_number, item.linkable.featured_in_issue
+    end
+  end
+
   test "only sends to active subscribers" do
     active_subscribers = Subscriber.active
     all_subscribers = Subscriber.all

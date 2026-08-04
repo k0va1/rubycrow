@@ -57,7 +57,7 @@ module Admin
     end
 
     def ruby_gem_params
-      params.require(:ruby_gem).permit(:name, :version, :authors, :info, :downloads, :project_url, :homepage_url, :source_code_url, :version_created_at, :activity_type, :processed, :featured_in_issue)
+      params.require(:ruby_gem).permit(:name, :version, :authors, :info, :downloads, :project_url, :homepage_url, :source_code_url, :version_created_at, :activity_type, :status, :featured_in_issue)
     end
   end
 end

@@ -34,12 +34,8 @@
   <% list.with_item(label: "Comments", value: @reddit_post.num_comments) %>
   <% list.with_item(label: "Posted At", value: @reddit_post.posted_at&.strftime("%b %d, %Y %H:%M") || "—") %>
 
-  <% list.with_item(label: "Processed") do %>
-    <% if @reddit_post.processed? %>
-      <%= lui.badge(status: :success) { "Yes" } %>
-    <% else %>
-      <%= lui.badge(status: :warning) { "No" } %>
-    <% end %>
+  <% list.with_item(label: "Status") do %>
+    <%= render "admin/shared/status_badge", record: @reddit_post %>
   <% end %>
 
   <% list.with_item(label: "Featured in Issue", value: @reddit_post.featured_in_issue || "—") %>

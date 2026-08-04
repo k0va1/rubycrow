@@ -1,0 +1,35 @@
+<div class="mb-6 flex items-center justify-between">
+  <div>
+    <h1 class="admin-heading text-2xl font-semibold">Review Queue</h1>
+    <p class="admin-subtext mt-1 text-sm">
+      Candidates since <%= ReviewQueue.window_start.strftime("%b %d, %Y") %>
+    </p>
+  </div>
+
+  <div class="admin-subtext hidden items-center gap-4 text-xs md:flex">
+    <span><kbd class="admin-card px-1.5 py-0.5">j</kbd>/<kbd class="admin-card px-1.5 py-0.5">k</kbd> navigate</span>
+    <span><kbd class="admin-card px-1.5 py-0.5">s</kbd> shortlist</span>
+    <span><kbd class="admin-card px-1.5 py-0.5">x</kbd> skip</span>
+    <span><kbd class="admin-card px-1.5 py-0.5">o</kbd> open link</span>
+  </div>
+</div>
+
+<%= render "admin/reviews/tabs", source: @source, filter: @filter, pending_counts: @pending_counts, shortlisted_counts: @shortlisted_counts %>
+
+<% if @items.any? %>
+  <div id="review_items" class="space-y-2" data-controller="review-shortcuts" data-action="keydown@document->review-shortcuts#keydown">
+    <% @items.each do |item| %>
+      <%= render "admin/reviews/item", item: item, source: @source, filter: @filter %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="admin-card py-12 text-center">
+    <p class="admin-subtext text-sm">
+      <% if @filter == "shortlisted" %>
+        Nothing shortlisted for <%= @source.humanize.downcase %> yet
+      <% else %>
+        All caught up — no <%= @source.humanize.downcase %> waiting for review
+      <% end %>
+    </p>
+  </div>
+<% end %>

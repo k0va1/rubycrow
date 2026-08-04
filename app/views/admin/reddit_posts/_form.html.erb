@@ -23,7 +23,7 @@
   <%= lui.input(name: :score, form: form, type: :number, label: "Score") %>
   <%= lui.input(name: :num_comments, form: form, type: :number, label: "Comments") %>
   <%= lui.input(name: :posted_at, form: form, type: :datetime_local, label: "Posted At") %>
-  <%= lui.switch(name: :processed, form: form, label: "Processed", enabled: reddit_post.processed?) %>
+  <%= lui.select(name: :status, form: form, label: "Status", options_for_select: options_for_select(RedditPost.statuses.keys.map { |s| [s.titleize, s] }, reddit_post.status), include_blank: false) %>
   <%= lui.input(name: :featured_in_issue, form: form, type: :number, label: "Featured in Issue") %>
 
   <div><%= lui.button(type: :submit) { reddit_post.persisted? ? "Update Post" : "Create Post" } %></div>

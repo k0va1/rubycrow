@@ -36,6 +36,12 @@ class NewsletterIssue < ApplicationRecord
     (total_unique_clicks.to_f / subscriber_count * 100).round(2)
   end
 
+  def feature_sources!
+    newsletter_items.includes(:linkable).find_each do |item|
+      item.linkable&.feature_in!(issue_number)
+    end
+  end
+
   def create_tracked_links!
     newsletter_sections.includes(:newsletter_items).find_each do |section|
       section.newsletter_items.each do |item|

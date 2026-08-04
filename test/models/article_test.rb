@@ -39,17 +39,40 @@ class ArticleTest < ActiveSupport::TestCase
     assert Article.recent(2).count <= 2
   end
 
-  test "unprocessed scope returns unprocessed articles" do
-    unprocessed = Article.unprocessed
-    unprocessed.each do |article|
-      assert_not article.processed?
-    end
+  test "pending scope returns pending articles" do
+    pending = Article.pending
+    assert_includes pending, articles(:rails_performance)
+    assert_not_includes pending, articles(:featured_article)
   end
 
-  test "featured scope returns articles with featured_in_issue" do
+  test "featured scope returns featured articles" do
     featured = Article.featured
     assert_includes featured, articles(:featured_article)
     assert_not_includes featured, articles(:rails_performance)
+  end
+
+  test "fresh_since filters by published_at" do
+    fresh = Article.fresh_since(7.days.ago)
+    assert_includes fresh, articles(:rails_performance)
+    assert_not_includes fresh, articles(:older_article)
+  end
+
+  test "shortlist! and restore! move article between statuses" do
+    article = articles(:rails_performance)
+
+    article.shortlist!
+    assert article.reload.shortlisted?
+
+    article.restore!
+    assert article.reload.pending?
+  end
+
+  test "feature_in! marks article featured with issue number" do
+    article = articles(:rails_performance)
+    article.feature_in!(42)
+
+    assert article.reload.featured?
+    assert_equal 42, article.featured_in_issue
   end
 
   test "archived? returns true when archived_at is set" do

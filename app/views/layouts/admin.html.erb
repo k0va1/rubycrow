@@ -27,6 +27,7 @@
 
       <% layout.with_section(title: "Navigation") do |section| %>
         <% section.with_link(title: "Dashboard", url: admin_root_path, icon: "home", current: current_page?(admin_root_path), animate_icon: true) %>
+        <% section.with_link(title: "Review Queue", url: admin_review_path, icon: "inbox-stack", current: request.path.start_with?("/admin/review"), animate_icon: true) %>
         <% section.with_link(title: "Blogs", url: admin_blogs_path, icon: "rss", current: request.path.start_with?("/admin/blogs"), animate_icon: true) %>
         <% section.with_link(title: "Articles", url: admin_articles_path, icon: "document-text", current: request.path.start_with?("/admin/articles"), animate_icon: true) %>
         <% section.with_link(title: "Gems", url: admin_ruby_gems_path, icon: "cube", current: request.path.start_with?("/admin/ruby_gems"), animate_icon: true) %>

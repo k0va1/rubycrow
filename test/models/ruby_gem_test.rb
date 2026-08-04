@@ -57,12 +57,15 @@ class RubyGemTest < ActiveSupport::TestCase
     assert_equal 2, RubyGem.recent(2).count
   end
 
-  test "unprocessed scope returns unprocessed gems" do
-    unprocessed = RubyGem.unprocessed
-    assert unprocessed.any?
-    unprocessed.each do |gem|
-      assert_not gem.processed?
-    end
+  test "pending scope returns pending gems" do
+    pending = RubyGem.pending
+    assert pending.any?
+    assert_not_includes pending, ruby_gems(:featured_gem)
+  end
+
+  test "by_review_priority puts new gems before updated ones" do
+    priorities = RubyGem.by_review_priority.pluck(:activity_type)
+    assert_equal priorities.sort, priorities
   end
 
   test "newly_created scope returns new gems" do
@@ -81,7 +84,7 @@ class RubyGemTest < ActiveSupport::TestCase
     end
   end
 
-  test "featured scope returns gems with featured_in_issue" do
+  test "featured scope returns featured gems" do
     featured = RubyGem.featured
     assert_includes featured, ruby_gems(:featured_gem)
     assert_not_includes featured, ruby_gems(:rack_updated)

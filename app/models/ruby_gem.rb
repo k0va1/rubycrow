@@ -13,9 +13,9 @@
 #  last_synced_at     :datetime
 #  licenses           :text             default([]), is an Array
 #  name               :string           not null
-#  processed          :boolean          default(FALSE)
 #  project_url        :string           not null
 #  source_code_url    :string
+#  status             :integer          default("pending"), not null
 #  version            :string           not null
 #  version_created_at :datetime
 #  created_at         :datetime         not null
@@ -27,7 +27,7 @@
 #  index_ruby_gems_on_downloads           (downloads)
 #  index_ruby_gems_on_featured_in_issue   (featured_in_issue)
 #  index_ruby_gems_on_name                (name) UNIQUE
-#  index_ruby_gems_on_processed           (processed)
+#  index_ruby_gems_on_status              (status)
 #  index_ruby_gems_on_version_created_at  (version_created_at)
 #
 class RubyGem < ApplicationRecord
@@ -44,10 +44,19 @@ class RubyGem < ApplicationRecord
   validates :activity_type, presence: true, inclusion: {in: ACTIVITY_TYPES}
 
   scope :by_version_date, -> { order(version_created_at: :desc) }
+  scope :by_review_priority, -> { order(Arel.sql("CASE activity_type WHEN 'new' THEN 0 ELSE 1 END"), downloads: :desc) }
   scope :newly_created, -> { where(activity_type: "new") }
   scope :recently_updated, -> { where(activity_type: "updated") }
   scope :search_by_name, ->(query) { where("name ILIKE ?", "%#{sanitize_sql_like(query)}%") }
   scope :popular, -> { order(downloads: :desc) }
+
+  def self.freshness_column = :version_created_at
+
+  def newsletter_title = "#{name} #{version}"
+
+  def newsletter_url = project_url
+
+  def newsletter_description = info
 
   def self.sync_from_api!
     updated_gems = fetch_gems("just_updated.json", "updated")

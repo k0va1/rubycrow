@@ -10,6 +10,7 @@
 #  name           :string           not null
 #  rss_url        :string           not null
 #  tags           :text             default([]), is an Array
+#  tier           :integer          default(2), not null
 #  twitter        :string
 #  url            :string           not null
 #  created_at     :datetime         not null
@@ -19,6 +20,7 @@
 #
 #  index_blogs_on_active   (active)
 #  index_blogs_on_rss_url  (rss_url) UNIQUE
+#  index_blogs_on_tier     (tier)
 #  index_blogs_on_url      (url) UNIQUE
 #
 speedshop:

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_31_090100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,8 +19,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
     t.bigint "blog_id", null: false
     t.datetime "created_at", null: false
     t.integer "featured_in_issue"
-    t.boolean "processed", default: false
     t.datetime "published_at"
+    t.integer "status", default: 0, null: false
     t.text "summary"
     t.text "tags", default: [], array: true
     t.string "title", null: false
@@ -30,8 +30,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
     t.index ["blog_id", "url"], name: "index_articles_on_blog_id_and_url", unique: true
     t.index ["blog_id"], name: "index_articles_on_blog_id"
     t.index ["featured_in_issue"], name: "index_articles_on_featured_in_issue"
-    t.index ["processed"], name: "index_articles_on_processed"
     t.index ["published_at"], name: "index_articles_on_published_at"
+    t.index ["status"], name: "index_articles_on_status"
     t.index ["url"], name: "index_articles_on_url", unique: true
   end
 
@@ -44,11 +44,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
     t.string "name", null: false
     t.string "rss_url", null: false
     t.text "tags", default: [], array: true
+    t.integer "tier", default: 2, null: false
     t.string "twitter"
     t.datetime "updated_at", null: false
     t.string "url", null: false
     t.index ["active"], name: "index_blogs_on_active"
     t.index ["rss_url"], name: "index_blogs_on_rss_url", unique: true
+    t.index ["tier"], name: "index_blogs_on_tier"
     t.index ["url"], name: "index_blogs_on_url", unique: true
   end
 
@@ -80,18 +82,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
     t.string "name", null: false
     t.string "owner_avatar_url"
     t.string "owner_name"
-    t.boolean "processed", default: false
     t.datetime "repo_created_at"
     t.datetime "repo_pushed_at"
     t.integer "stars", default: 0
+    t.integer "status", default: 0, null: false
     t.text "topics", default: [], array: true
     t.datetime "updated_at", null: false
     t.string "url", null: false
     t.index ["featured_in_issue"], name: "index_github_repos_on_featured_in_issue"
     t.index ["full_name"], name: "index_github_repos_on_full_name", unique: true
-    t.index ["processed"], name: "index_github_repos_on_processed"
     t.index ["repo_pushed_at"], name: "index_github_repos_on_repo_pushed_at"
     t.index ["stars"], name: "index_github_repos_on_stars"
+    t.index ["status"], name: "index_github_repos_on_status"
   end
 
   create_table "newsletter_issues", force: :cascade do |t|
@@ -141,18 +143,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
     t.datetime "last_synced_at"
     t.integer "num_comments", default: 0
     t.datetime "posted_at"
-    t.boolean "processed", default: false
     t.string "reddit_id", null: false
     t.integer "score", default: 0
+    t.integer "status", default: 0, null: false
     t.string "subreddit", null: false
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.string "url", null: false
     t.index ["featured_in_issue"], name: "index_reddit_posts_on_featured_in_issue"
     t.index ["posted_at"], name: "index_reddit_posts_on_posted_at"
-    t.index ["processed"], name: "index_reddit_posts_on_processed"
     t.index ["reddit_id"], name: "index_reddit_posts_on_reddit_id", unique: true
     t.index ["score"], name: "index_reddit_posts_on_score"
+    t.index ["status"], name: "index_reddit_posts_on_status"
     t.index ["subreddit"], name: "index_reddit_posts_on_subreddit"
   end
 
@@ -168,9 +170,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
     t.datetime "last_synced_at"
     t.text "licenses", default: [], array: true
     t.string "name", null: false
-    t.boolean "processed", default: false
     t.string "project_url", null: false
     t.string "source_code_url"
+    t.integer "status", default: 0, null: false
     t.datetime "updated_at", null: false
     t.string "version", null: false
     t.datetime "version_created_at"
@@ -178,7 +180,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_25_121317) do
     t.index ["downloads"], name: "index_ruby_gems_on_downloads"
     t.index ["featured_in_issue"], name: "index_ruby_gems_on_featured_in_issue"
     t.index ["name"], name: "index_ruby_gems_on_name", unique: true
-    t.index ["processed"], name: "index_ruby_gems_on_processed"
+    t.index ["status"], name: "index_ruby_gems_on_status"
     t.index ["version_created_at"], name: "index_ruby_gems_on_version_created_at"
   end
 

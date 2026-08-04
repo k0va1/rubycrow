@@ -56,7 +56,7 @@ module Admin
     end
 
     def github_repo_params
-      params.require(:github_repo).permit(:full_name, :name, :description, :url, :stars, :forks, :language, :owner_name, :owner_avatar_url, :repo_created_at, :repo_pushed_at, :processed, :featured_in_issue, topics: [])
+      params.require(:github_repo).permit(:full_name, :name, :description, :url, :stars, :forks, :language, :owner_name, :owner_avatar_url, :repo_created_at, :repo_pushed_at, :status, :featured_in_issue, topics: [])
     end
   end
 end

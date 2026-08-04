@@ -5,8 +5,8 @@
 #  id                :bigint           not null, primary key
 #  archived_at       :datetime
 #  featured_in_issue :integer
-#  processed         :boolean          default(FALSE)
 #  published_at      :datetime
+#  status            :integer          default("pending"), not null
 #  summary           :text
 #  tags              :text             default([]), is an Array
 #  title             :string           not null
@@ -21,8 +21,8 @@
 #  index_articles_on_blog_id_and_published_at  (blog_id,published_at)
 #  index_articles_on_blog_id_and_url           (blog_id,url) UNIQUE
 #  index_articles_on_featured_in_issue         (featured_in_issue)
-#  index_articles_on_processed                 (processed)
 #  index_articles_on_published_at              (published_at)
+#  index_articles_on_status                    (status)
 #  index_articles_on_url                       (url) UNIQUE
 #
 # Foreign Keys
@@ -35,7 +35,7 @@ rails_performance:
   url: "https://www.speedshop.co/2025/01/01/rails-fast.html"
   published_at: <%= 2.days.ago.to_fs(:db) %>
   summary: "Tips for Rails performance"
-  processed: false
+  status: pending
 
 older_article:
   blog: speedshop
@@ -43,7 +43,7 @@ older_article:
   url: "https://www.speedshop.co/2024/12/01/memory.html"
   published_at: <%= 10.days.ago.to_fs(:db) %>
   summary: "Understanding Ruby memory"
-  processed: true
+  status: skipped
 
 martians_article:
   blog: evil_martians
@@ -51,7 +51,7 @@ martians_article:
   url: "https://evilmartians.com/chronicles/viewcomponent"
   published_at: <%= 1.day.ago.to_fs(:db) %>
   summary: "How to use ViewComponent effectively"
-  processed: false
+  status: pending
 
 featured_article:
   blog: evil_martians
@@ -59,5 +59,5 @@ featured_article:
   url: "https://evilmartians.com/chronicles/anycable-tips"
   published_at: <%= 5.days.ago.to_fs(:db) %>
   summary: "Advanced AnyCable usage"
-  processed: true
+  status: featured
   featured_in_issue: 1

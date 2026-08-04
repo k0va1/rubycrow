@@ -59,12 +59,8 @@
 
   <% list.with_item(label: "Version Published", value: @ruby_gem.version_created_at&.strftime("%b %d, %Y %H:%M") || "—") %>
 
-  <% list.with_item(label: "Processed") do %>
-    <% if @ruby_gem.processed? %>
-      <%= lui.badge(status: :success) { "Yes" } %>
-    <% else %>
-      <%= lui.badge(status: :warning) { "No" } %>
-    <% end %>
+  <% list.with_item(label: "Status") do %>
+    <%= render "admin/shared/status_badge", record: @ruby_gem %>
   <% end %>
 
   <% list.with_item(label: "Featured in Issue", value: @ruby_gem.featured_in_issue || "—") %>

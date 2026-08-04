@@ -27,6 +27,18 @@ class Admin::NewsletterIssuesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "build_draft creates an issue from the shortlist" do
+    articles(:rails_performance).shortlist!
+
+    assert_difference("NewsletterIssue.count") do
+      post build_draft_admin_newsletter_issues_path
+    end
+
+    issue = NewsletterIssue.order(:issue_number).last
+    assert_redirected_to edit_admin_newsletter_issue_path(issue)
+    assert_includes issue.newsletter_items.map(&:linkable), articles(:rails_performance)
+  end
+
   test "create with valid params" do
     assert_difference("NewsletterIssue.count") do
       post admin_newsletter_issues_path, params: {newsletter_issue: {issue_number: 99, subject: "Test Issue"}}

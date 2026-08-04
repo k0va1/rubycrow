@@ -57,12 +57,8 @@
     <% table.with_column("Author") { |post| post.author || "—" } %>
     <% table.with_column("Posted") { |post| post.posted_at&.strftime("%b %d, %Y") || "—" } %>
 
-    <% table.with_column("Processed") do |post| %>
-      <% if post.processed? %>
-        <%= lui.badge(status: :success) { "Yes" } %>
-      <% else %>
-        <%= lui.badge(status: :warning) { "No" } %>
-      <% end %>
+    <% table.with_column("Status") do |post| %>
+      <%= render "admin/shared/status_badge", record: post %>
     <% end %>
 
     <% table.with_action { |post| link_to "Edit", edit_admin_reddit_post_path(post) } %>

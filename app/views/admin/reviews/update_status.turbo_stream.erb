@@ -1,0 +1,4 @@
+<%= turbo_stream.remove dom_id(@item) %>
+<%= turbo_stream.replace "review_tabs" do %>
+  <%= render "admin/reviews/tabs", source: @source, filter: @filter, pending_counts: @pending_counts, shortlisted_counts: @shortlisted_counts %>
+<% end %>

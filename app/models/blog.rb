@@ -10,6 +10,7 @@
 #  name           :string           not null
 #  rss_url        :string           not null
 #  tags           :text             default([]), is an Array
+#  tier           :integer          default(2), not null
 #  twitter        :string
 #  url            :string           not null
 #  created_at     :datetime         not null
@@ -19,6 +20,7 @@
 #
 #  index_blogs_on_active   (active)
 #  index_blogs_on_rss_url  (rss_url) UNIQUE
+#  index_blogs_on_tier     (tier)
 #  index_blogs_on_url      (url) UNIQUE
 #
 class Blog < ApplicationRecord
@@ -28,11 +30,18 @@ class Blog < ApplicationRecord
 
   has_many :articles, dependent: :destroy
 
+  TIERS = {1 => "Top", 2 => "Mid", 3 => "Low"}.freeze
+
   validates :name, presence: true
   validates :url, presence: true, uniqueness: true
   validates :rss_url, presence: true, uniqueness: true
+  validates :tier, inclusion: {in: TIERS.keys}
 
   scope :active, -> { where(active: true) }
+
+  def tier_name
+    TIERS.fetch(tier)
+  end
 
   def new?
     imported_at.present? && imported_at >= 1.week.ago

@@ -20,6 +20,11 @@ module Admin
       end
     end
 
+    def build_draft
+      newsletter_issue = NewsletterIssueBuilder.build_draft!
+      redirect_to edit_admin_newsletter_issue_path(newsletter_issue), notice: "Draft issue ##{newsletter_issue.issue_number} built from your shortlist."
+    end
+
     def create
       @newsletter_issue = NewsletterIssue.new(newsletter_issue_params)
 

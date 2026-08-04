@@ -19,7 +19,7 @@
   <%= lui.select(name: :blog_id, form: form, label: "Blog", options_for_select: Blog.order(:name).pluck(:name, :id)) %>
   <%= lui.textarea(name: :summary, form: form, label: "Summary", rows: 3) %>
   <%= lui.input(name: :published_at, form: form, type: :datetime_local, label: "Published At") %>
-  <%= lui.switch(name: :processed, form: form, label: "Processed", enabled: article.processed?) %>
+  <%= lui.select(name: :status, form: form, label: "Status", options_for_select: options_for_select(Article.statuses.keys.map { |s| [s.titleize, s] }, article.status), include_blank: false) %>
   <%= lui.input(name: :featured_in_issue, form: form, type: :number, label: "Featured in Issue") %>
 
   <div><%= lui.button(type: :submit) { article.persisted? ? "Update Article" : "Create Article" } %></div>

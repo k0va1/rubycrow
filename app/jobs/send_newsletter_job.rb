@@ -9,6 +9,7 @@ class SendNewsletterJob < ApplicationJob
       subscriber_count: subscribers.count,
       sent_at: Time.current
     )
+    newsletter_issue.feature_sources!
 
     subscribers.find_each do |subscriber|
       NewsletterMailer.issue(

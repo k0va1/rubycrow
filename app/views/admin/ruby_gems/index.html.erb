@@ -62,12 +62,8 @@
     <% table.with_column("Downloads") { |gem| number_with_delimiter(gem.downloads) } %>
     <% table.with_column("Published") { |gem| gem.version_created_at&.strftime("%b %d, %Y") || "—" } %>
 
-    <% table.with_column("Processed") do |gem| %>
-      <% if gem.processed? %>
-        <%= lui.badge(status: :success) { "Yes" } %>
-      <% else %>
-        <%= lui.badge(status: :warning) { "No" } %>
-      <% end %>
+    <% table.with_column("Status") do |gem| %>
+      <%= render "admin/shared/status_badge", record: gem %>
     <% end %>
 
     <% table.with_action { |gem| link_to "Edit", edit_admin_ruby_gem_path(gem) } %>

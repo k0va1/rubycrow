@@ -393,6 +393,11 @@
   background: var(--lui-theme-surface-hover);
 }
 
+.review-item-selected {
+  border-color: var(--lui-theme-foreground-muted);
+  box-shadow: 0 0 0 1px var(--lui-theme-foreground-muted);
+}
+
 .hero-spotlight {
   background:
     radial-gradient(ellipse 600px 400px at 50% 35%, rgba(155, 27, 48, 0.08) 0%, transparent 70%),

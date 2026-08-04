@@ -57,12 +57,15 @@ class RedditPostTest < ActiveSupport::TestCase
     assert_equal 2, RedditPost.recent(2).count
   end
 
-  test "unprocessed scope returns unprocessed posts" do
-    unprocessed = RedditPost.unprocessed
-    assert unprocessed.any?
-    unprocessed.each do |post|
-      assert_not post.processed?
-    end
+  test "pending scope returns pending posts" do
+    pending = RedditPost.pending
+    assert pending.any?
+    assert_not_includes pending, reddit_posts(:featured_post)
+  end
+
+  test "by_review_priority orders posts by engagement" do
+    engagement = RedditPost.by_review_priority.map { |post| post.score + post.num_comments * 2 }
+    assert_equal engagement.sort.reverse, engagement
   end
 
   test "from_subreddit scope filters by subreddit" do
@@ -73,7 +76,7 @@ class RedditPostTest < ActiveSupport::TestCase
     end
   end
 
-  test "featured scope returns posts with featured_in_issue" do
+  test "featured scope returns featured posts" do
     featured = RedditPost.featured
     assert_includes featured, reddit_posts(:featured_post)
     assert_not_includes featured, reddit_posts(:ruby_post)

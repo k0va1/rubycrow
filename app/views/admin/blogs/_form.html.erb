@@ -19,6 +19,7 @@
   <%= lui.input(name: :rss_url, form: form, type: :url, label: "RSS URL") %>
   <%= lui.textarea(name: :description, form: form, label: "Description", rows: 3) %>
   <%= lui.input(name: :twitter, form: form, label: "Twitter") %>
+  <%= lui.select(name: :tier, form: form, label: "Tier", options_for_select: options_for_select(Blog::TIERS.map { |value, name| [name, value] }, blog.tier), include_blank: false, description: "Top-tier blogs surface first in the review queue") %>
   <%= lui.switch(name: :active, form: form, label: "Active", enabled: blog.active?) %>
   <%= lui.input(name: :tags_string, form: form, label: "Tags", value: blog.tags&.join(", "), description: "Comma-separated") %>
 

@@ -42,12 +42,8 @@
     <% table.with_column("Language") { |repo| repo.language || "—" } %>
     <% table.with_column("Pushed") { |repo| repo.repo_pushed_at&.strftime("%b %d, %Y") || "—" } %>
 
-    <% table.with_column("Processed") do |repo| %>
-      <% if repo.processed? %>
-        <%= lui.badge(status: :success) { "Yes" } %>
-      <% else %>
-        <%= lui.badge(status: :warning) { "No" } %>
-      <% end %>
+    <% table.with_column("Status") do |repo| %>
+      <%= render "admin/shared/status_badge", record: repo %>
     <% end %>
 
     <% table.with_action { |repo| link_to "Edit", edit_admin_github_repo_path(repo) } %>

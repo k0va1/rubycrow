@@ -57,7 +57,7 @@ module Admin
     end
 
     def reddit_post_params
-      params.require(:reddit_post).permit(:reddit_id, :title, :url, :external_url, :score, :author, :subreddit, :num_comments, :posted_at, :processed, :featured_in_issue)
+      params.require(:reddit_post).permit(:reddit_id, :title, :url, :external_url, :score, :author, :subreddit, :num_comments, :posted_at, :status, :featured_in_issue)
     end
   end
 end

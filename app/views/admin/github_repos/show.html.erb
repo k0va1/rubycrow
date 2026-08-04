@@ -35,12 +35,8 @@
     <% end %>
   <% end %>
 
-  <% list.with_item(label: "Processed") do %>
-    <% if @github_repo.processed? %>
-      <%= lui.badge(status: :success) { "Yes" } %>
-    <% else %>
-      <%= lui.badge(status: :warning) { "No" } %>
-    <% end %>
+  <% list.with_item(label: "Status") do %>
+    <%= render "admin/shared/status_badge", record: @github_repo %>
   <% end %>
 
   <% list.with_item(label: "Featured in Issue", value: @github_repo.featured_in_issue || "—") %>

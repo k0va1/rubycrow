@@ -1,0 +1,3 @@
+<%# locals: (record:) -%>
+<% badge_status = {"pending" => :warning, "shortlisted" => :info, "skipped" => :default, "featured" => :success}.fetch(record.status) %>
+<%= lui.badge(status: badge_status) { record.status.titleize } %>

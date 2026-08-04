@@ -41,15 +41,18 @@ class GithubRepoTest < ActiveSupport::TestCase
     assert_equal 2, GithubRepo.recent(2).count
   end
 
-  test "unprocessed scope returns unprocessed repos" do
-    unprocessed = GithubRepo.unprocessed
-    assert unprocessed.any?
-    unprocessed.each do |repo|
-      assert_not repo.processed?
-    end
+  test "pending scope returns pending repos" do
+    pending = GithubRepo.pending
+    assert pending.any?
+    assert_not_includes pending, github_repos(:featured_repo)
   end
 
-  test "featured scope returns repos with featured_in_issue" do
+  test "by_review_priority orders repos by stars" do
+    stars = GithubRepo.by_review_priority.pluck(:stars)
+    assert_equal stars.sort.reverse, stars
+  end
+
+  test "featured scope returns featured repos" do
     featured = GithubRepo.featured
     assert_includes featured, github_repos(:featured_repo)
     assert_not_includes featured, github_repos(:rails_repo)

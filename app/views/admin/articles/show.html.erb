@@ -28,12 +28,8 @@
 
   <% list.with_item(label: "Published At", value: @article.published_at&.strftime("%b %d, %Y %H:%M") || "—") %>
 
-  <% list.with_item(label: "Processed") do %>
-    <% if @article.processed? %>
-      <%= lui.badge(status: :success) { "Yes" } %>
-    <% else %>
-      <%= lui.badge(status: :warning) { "No" } %>
-    <% end %>
+  <% list.with_item(label: "Status") do %>
+    <%= render "admin/shared/status_badge", record: @article %>
   <% end %>
 
   <% list.with_item(label: "Tags") do %>

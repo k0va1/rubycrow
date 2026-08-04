@@ -38,3 +38,6 @@ application.register("linkable-selector", LinkableSelectorController)
 
 import LinkableAutofillController from "./linkable_autofill_controller"
 application.register("linkable-autofill", LinkableAutofillController)
+
+import ReviewShortcutsController from "./review_shortcuts_controller"
+application.register("review-shortcuts", ReviewShortcutsController)

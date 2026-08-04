@@ -10,8 +10,8 @@
 #  last_synced_at    :datetime
 #  num_comments      :integer          default(0)
 #  posted_at         :datetime
-#  processed         :boolean          default(FALSE)
 #  score             :integer          default(0)
+#  status            :integer          default("pending"), not null
 #  subreddit         :string           not null
 #  title             :string           not null
 #  url               :string           not null
@@ -23,9 +23,9 @@
 #
 #  index_reddit_posts_on_featured_in_issue  (featured_in_issue)
 #  index_reddit_posts_on_posted_at          (posted_at)
-#  index_reddit_posts_on_processed          (processed)
 #  index_reddit_posts_on_reddit_id          (reddit_id) UNIQUE
 #  index_reddit_posts_on_score              (score)
+#  index_reddit_posts_on_status             (status)
 #  index_reddit_posts_on_subreddit          (subreddit)
 #
 class RedditPost < ApplicationRecord
@@ -41,8 +41,13 @@ class RedditPost < ApplicationRecord
   validates :subreddit, presence: true, inclusion: {in: SUBREDDITS}
 
   scope :by_post_date, -> { order(posted_at: :desc) }
+  scope :by_review_priority, -> { order(Arel.sql("score + num_comments * 2 DESC"), posted_at: :desc) }
   scope :from_subreddit, ->(sub) { where(subreddit: sub) }
   scope :search_by_title, ->(query) { where("title ILIKE ?", "%#{sanitize_sql_like(query)}%") }
+
+  def self.freshness_column = :posted_at
+
+  def newsletter_url = external_url.presence || url
 
   def self.sync_from_api!
     records = {}
