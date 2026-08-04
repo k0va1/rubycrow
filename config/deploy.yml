@@ -20,13 +20,13 @@ builder:
 servers:
   web:
     hosts:
-      - "49.13.224.98"
+      - "100.97.242.103"
     options:
       memory: 512M
 
   job:
     hosts:
-      - "49.13.224.98"
+      - "100.97.242.103"
     options:
       memory: 2048M
     cmd: bundle exec sidekiq -C config/sidekiq.yml
@@ -43,7 +43,7 @@ accessories:
   postgres:
     image: postgres:18.0
     hosts:
-      - "49.13.224.98"
+      - "100.97.242.103"
     env:
       clear:
         POSTGRES_DB: rubycrow_production
@@ -55,7 +55,7 @@ accessories:
   redis:
     image: redis:8.0
     hosts:
-      - "49.13.224.98"
+      - "100.97.242.103"
     cmd: "/bin/sh -c 'redis-server --requirepass $REDIS_PASSWORD' --replica-read-only no"
     env:
       secret:
