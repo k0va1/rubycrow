@@ -2,8 +2,7 @@
 <% if github_repo.errors.any? %>
   <div class="mb-4">
     <%= lui.alert(type: :error) do %>
-      <%= pluralize(github_repo.errors.count, "error") %>
-      prevented this repo from being saved:
+      <%= pluralize(github_repo.errors.count, "error") %> prevented this repo from being saved:
       <ul class="mt-2 list-inside list-disc text-sm">
         <% github_repo.errors.full_messages.each do |message| %>
           <li><%= message %></li>

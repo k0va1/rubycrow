@@ -2,8 +2,7 @@
 <% if tracked_link.errors.any? %>
   <div class="mb-4">
     <%= lui.alert(type: :error) do %>
-      <%= pluralize(tracked_link.errors.count, "error") %>
-      prevented this tracked link from being saved:
+      <%= pluralize(tracked_link.errors.count, "error") %> prevented this tracked link from being saved:
       <ul class="mt-2 list-inside list-disc text-sm">
         <% tracked_link.errors.full_messages.each do |message| %>
           <li><%= message %></li>

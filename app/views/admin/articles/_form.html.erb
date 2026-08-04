@@ -2,8 +2,7 @@
 <% if article.errors.any? %>
   <div class="mb-4">
     <%= lui.alert(type: :error) do %>
-      <%= pluralize(article.errors.count, "error") %>
-      prevented this article from being saved:
+      <%= pluralize(article.errors.count, "error") %> prevented this article from being saved:
       <ul class="mt-2 list-inside list-disc text-sm">
         <% article.errors.full_messages.each do |message| %>
           <li><%= message %></li>

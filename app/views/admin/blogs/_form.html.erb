@@ -2,8 +2,7 @@
 <% if blog.errors.any? %>
   <div class="mb-4">
     <%= lui.alert(type: :error) do %>
-      <%= pluralize(blog.errors.count, "error") %>
-      prevented this blog from being saved:
+      <%= pluralize(blog.errors.count, "error") %> prevented this blog from being saved:
       <ul class="mt-2 list-inside list-disc text-sm">
         <% blog.errors.full_messages.each do |message| %>
           <li><%= message %></li>

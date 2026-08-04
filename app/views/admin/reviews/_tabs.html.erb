@@ -3,6 +3,7 @@
   <div class="flex flex-wrap gap-2">
     <% ReviewQueue::SOURCES.each_key do |tab_source| %>
       <% count = (filter == "shortlisted") ? shortlisted_counts[tab_source] : pending_counts[tab_source] %>
+
       <%= link_to admin_review_path(source: tab_source, filter: filter),
             class: "admin-card flex items-center gap-2 px-3 py-1.5 text-sm #{(tab_source == source) ? "admin-heading font-semibold" : "admin-subtext"}" do %>
         <%= tab_source.humanize %>
@@ -15,6 +16,7 @@
     <%= link_to "Pending (#{pending_counts[source]})",
           admin_review_path(source: source, filter: "pending"),
           class: "admin-card px-3 py-1.5 text-sm #{(filter == "pending") ? "admin-heading font-semibold" : "admin-subtext"}" %>
+
     <%= link_to "Shortlisted (#{shortlisted_counts[source]})",
           admin_review_path(source: source, filter: "shortlisted"),
           class: "admin-card px-3 py-1.5 text-sm #{(filter == "shortlisted") ? "admin-heading font-semibold" : "admin-subtext"}" %>

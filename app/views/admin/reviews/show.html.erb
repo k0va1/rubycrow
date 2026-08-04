@@ -1,6 +1,7 @@
 <div class="mb-6 flex items-center justify-between">
   <div>
     <h1 class="admin-heading text-2xl font-semibold">Review Queue</h1>
+
     <p class="admin-subtext mt-1 text-sm">
       Candidates since <%= ReviewQueue.window_start.strftime("%b %d, %Y") %>
     </p>
@@ -17,7 +18,12 @@
 <%= render "admin/reviews/tabs", source: @source, filter: @filter, pending_counts: @pending_counts, shortlisted_counts: @shortlisted_counts %>
 
 <% if @items.any? %>
-  <div id="review_items" class="space-y-2" data-controller="review-shortcuts" data-action="keydown@document->review-shortcuts#keydown">
+  <div
+    id="review_items"
+    class="space-y-2"
+    data-controller="review-shortcuts"
+    data-action="keydown@document->review-shortcuts#keydown"
+  >
     <% @items.each do |item| %>
       <%= render "admin/reviews/item", item: item, source: @source, filter: @filter %>
     <% end %>

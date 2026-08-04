@@ -2,8 +2,7 @@
 <% if subscriber.errors.any? %>
   <div class="mb-4">
     <%= lui.alert(type: :error) do %>
-      <%= pluralize(subscriber.errors.count, "error") %>
-      prevented this subscriber from being saved:
+      <%= pluralize(subscriber.errors.count, "error") %> prevented this subscriber from being saved:
       <ul class="mt-2 list-inside list-disc text-sm">
         <% subscriber.errors.full_messages.each do |message| %>
           <li><%= message %></li>
